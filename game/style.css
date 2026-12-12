@@ -1,0 +1,23 @@
+/* EMBERDECK page shell: warm parchment room, centred 1280x720 stage. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #241611; }
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 30%, #4a2a18 0, #241611 62%),
+    #241611;
+  font-family: Georgia, "Times New Roman", serif;
+}
+#stage { position: relative; width: min(1280px, 100vw); }
+#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 0 3px #6b3d1e;
+  cursor: pointer;
+  background: #2e1a10;
+}
+#fallback { color: #e8cfa3; text-align: center; font-size: 14px; }
