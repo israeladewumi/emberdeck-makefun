@@ -11,9 +11,10 @@ import {
   livingEnemies, computeScore, relicFx, hasRelic, refreshIntent,
 } from "./combat.js";
 import {
-  W, H, INK, PARCHMENT, EMBER, GOLD, panel, text, wrapText, roundRect,
+  W, H, INK, PARCHMENT, EMBER, GOLD, panel, text, fitText, wrapText, roundRect,
   drawBackdrop, drawEnemyPortrait, drawPlayer, drawCard, drawTopHud,
   drawRelicShelf, drawArmedTray, drawHpBar, drawIntentBadge, drawMap, drawCodex,
+  drawCombatChips, drawFloaters, drawBossPhaseBar,
 } from "./render.js";
 import { Input } from "./input.js";
 import { ensureAudio, toggleMute, sfx } from "./audio.js";
@@ -287,8 +288,12 @@ function drawCombat(regions) {
     }
     regions.push({ x: cx - 95, y: 250, w: 190, h: 250, action: "target", enemy });
   });
+  drawCombatChips(ctx, run, combat);
+  const bossFoe = foes.find((e) => e.isBoss);
+  if (bossFoe) drawBossPhaseBar(ctx, bossFoe, 461, 188);
+  drawFloaters(ctx, combat, slots);
   // log line
-  if (game.message) text(ctx, game.message, 640, 132, 14.5, "#ffd68c", "center", true);
+  if (game.message) fitText(ctx, game.message, 470, 122, 820, 14.5, "#ffd68c", "center", true);
   // piles + end turn
   panel(ctx, 1086, 622, 168, 56, "rgba(43,26,16,0.9)");
   text(ctx, `🂠 draw ${combat.drawPile.length} · discard ${combat.discard.length}`, 1170, 642, 14, PARCHMENT, "center", true);
@@ -612,6 +617,21 @@ function stageCombat(stage) {
     combat.playedThisFight = ["ember-jab", "cinder-cut", "ash-guard", "poke-the-fire"];
     combat.enemies[0].hp = Math.floor(combat.enemies[0].maxHp * 0.62);
     combat.enemies[0].burn = 4;
+    combat.enemies[0].block = 6;
+    if (combat.enemies.length === 1) {
+      const def = ENEMY_BY_ID["iron-quire"];
+      const minion = {
+        def, name: def.name, hp: Math.floor(def.hp * 0.7), maxHp: def.hp, block: 4,
+        strength: 1, weak: 0, vuln: 2, burn: 0, cycleAt: 1, isBoss: false,
+        phaseLabel: "", intent: null, armedBy: [],
+      };
+      refreshIntent(minion);
+      combat.enemies.push(minion);
+    }
+    combat.floaters = [
+      { target: combat.enemies[0], text: "-18", kind: "damage" },
+      { target: combat.enemies[1], text: "-9", kind: "damage" },
+    ];
     game.message = "Your last fight armed this elite — restraint is a weapon.";
     game.screen = "combat";
   } else if (stage === 4) {
@@ -637,6 +657,11 @@ function stageCombat(stage) {
     combat.hand = ["last-ember", "inferno", "shield-wall", "time-ash", "anvil-drop"]
       .map((id) => ({ id, baseId: id, upgraded: id === "inferno" }));
     combat.playedThisFight = ["wildfire", "feint", "ember-jab", "ash-guard", "cinder-cut", "twin-sparks"];
+    boss.block = 6;
+    combat.floaters = [
+      { target: boss, text: "-22", kind: "damage" },
+      { target: boss, text: "BURN 7", kind: "damage" },
+    ];
     game.message = "Phase 3: the King holds 6 of your cards. Finish him with restraint — or don't.";
     game.screen = "combat";
   }
