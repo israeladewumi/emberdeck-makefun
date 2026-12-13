@@ -1,5 +1,5 @@
 // EMBERDECK progression tables: 12 relics, 6 potions, 12 events,
-// 60 medals and 3 ascensions. combat.js / main.js apply these effects;
+// 120 medals and 3 ascensions. combat.js / main.js apply these effects;
 // the codex and map screens render the same tables.
 
 function relic(id, name, icon, text, fx) {
@@ -66,7 +66,8 @@ export const EVENTS = [
     choices: [{ label: "Take his crown → +150 gold, lose 10 HP", fx: { gold: 150, hp: -10 } }, { label: "Bow and heal 14", fx: { hp: 14 } }] },
 ];
 
-// 60 medals: 12 families x 5 tiers. main.js checks these against run stats.
+// 120 medals: 12 families x 10 tiers (5 base tiers + 5 mastery tiers at
+// double thresholds). main.js checks these against run stats.
 const MEDAL_FAMILIES = [
   ["Ember", "damageDealt", [100, 300, 700, 1500, 3000], "damage dealt in a run"],
   ["Wall", "blockGained", [50, 150, 350, 800, 1600], "Block gained in a run"],
@@ -83,10 +84,10 @@ const MEDAL_FAMILIES = [
 ];
 
 export const MEDALS = MEDAL_FAMILIES.flatMap(([family, stat, tiers, what]) =>
-  tiers.map((need, i) => ({
+  [...tiers, ...tiers.map((need) => need * 2)].map((need, i) => ({
     id: `${family.toLowerCase().replace(/ /g, "-")}-${i + 1}`,
     family, tier: i + 1, stat, need,
-    label: `${family} ${["I", "II", "III", "IV", "V"][i]}`,
+    label: `${family} ${["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"][i]}`,
     text: `${need} ${what}`,
   }))
 );

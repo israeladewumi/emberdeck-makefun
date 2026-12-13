@@ -2,8 +2,8 @@
 // this directory's game/ folder, plain static files a desktop browser loads
 // offline (game/index.html and its ES modules, no library, no network).
 // EMBERDECK is a roguelike deckbuilder whose one rule is that every card you
-// play is dealt into the next enemy's hand: 36 cards, 18 enemy kinds,
-// 3 bosses, 3 acts of branching rooms, 12 relics, 60 medals, 3 ascensions.
+// play is dealt into the next enemy's hand: 48 cards, 24 enemy kinds,
+// 3 bosses, 3 acts of branching rooms, 12 relics, 120 medals, 3 ascensions.
 // This program copies game/ and screenshots/ to /output and writes
 // /output/dossier.json with buildDossier from vendor/makefun-game.ts.
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.

@@ -285,14 +285,14 @@ export function checkCombatEnd(run, combat) {
 // Score with its arithmetic shown on the HUD, exactly as computed here.
 export function computeScore(run) {
   const parts = {
-    rooms: run.stats.roomsCleared * 8000,
-    bosses: run.stats.bossesSlain * 100000,
-    elites: run.stats.elitesSlain * 24000,
-    damage: run.stats.damageDealt * 120,
-    gold: run.stats.goldEarned * 80,
-    medals: run.medalsEarned * 15000,
-    hpLeft: Math.max(0, run.hp) * 500,
-    ascension: run.ascension.level * 80000,
+    rooms: run.stats.roomsCleared * 4000,
+    bosses: run.stats.bossesSlain * 50000,
+    elites: run.stats.elitesSlain * 12000,
+    damage: run.stats.damageDealt * 60,
+    gold: run.stats.goldEarned * 40,
+    medals: run.medalsEarned * 7500,
+    hpLeft: Math.max(0, run.hp) * 250,
+    ascension: run.ascension.level * 40000,
   };
   const total = Object.values(parts).reduce((a, b) => a + b, 0);
   return { parts, total };
@@ -300,11 +300,5 @@ export function computeScore(run) {
 
 export function scoreMathLine(run) {
   const { parts, total } = computeScore(run);
-  const n = (v) => v.toLocaleString("en-GB");
-  const terms = [
-    ["rooms", parts.rooms], ["bosses", parts.bosses], ["elites", parts.elites],
-    ["damage", parts.damage], ["gold", parts.gold], ["medals", parts.medals],
-    ["HP", parts.hpLeft], ["ascension", parts.ascension],
-  ].filter(([, v]) => v > 0).map(([k, v]) => `${k} ${n(v)}`);
-  return `SCORE ${n(total)} = ${terms.join(" + ")}`;
+  return `SCORE ${total.toLocaleString("en-GB")} = rooms ${parts.rooms.toLocaleString("en-GB")} + bosses ${parts.bosses.toLocaleString("en-GB")} + damage ${parts.damage.toLocaleString("en-GB")} + medals ${parts.medals.toLocaleString("en-GB")} + HP ${parts.hpLeft.toLocaleString("en-GB")}`;
 }

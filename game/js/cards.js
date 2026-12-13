@@ -53,6 +53,19 @@ export const CARDS = [
   card("mirror-flame", "Mirror Flame", 2, "attack", "rare", "Deal damage equal to your Block.", { dmgFromBlock: true }, "flame"),
   card("last-ember", "Last Ember", 0, "attack", "rare", "Deal 3 damage for each card arming the next enemy.", { dmgPerArmed: 3 }, "spark"),
   card("forge-god", "Forge God's Fist", 3, "attack", "rare", "Deal 12 damage three times.", { dmg: 12, hits: 3 }, "hammer"),
+  // ---- v4 expansion: restraint tools and greed traps (12) ----
+  card("held-breath", "Held Breath", 0, "skill", "common", "Gain 5 Block. Remove 1 card from the next enemy's hand.", { block: 5, purgeNext: 1, exhaust: true }, "smoke"),
+  card("quiet-hands", "Quiet Hands", 1, "skill", "common", "Draw 2 cards. Remove 1 card from the next enemy's hand.", { draw: 2, purgeNext: 1 }, "eye"),
+  card("ember-tithe", "Ember Tithe", 1, "attack", "common", "Deal 8 damage. Gain 8 gold.", { dmg: 8, gold: 8 }, "flame"),
+  card("slag-shield", "Slag Shield", 1, "skill", "common", "Gain 9 Block. Gain 1 Thorns.", { block: 9, thorns: 1 }, "shield"),
+  card("spark-thief", "Spark Thief", 0, "attack", "uncommon", "Deal 3 damage. Gain 1 Energy.", { dmg: 3, energy: 1 }, "spark"),
+  card("ashen-choir", "Ashen Choir", 2, "power", "uncommon", "Gain 2 Strength. Gain 2 Thorns.", { strength: 2, thorns: 2 }, "heart"),
+  card("kiln-breath", "Kiln Breath", 2, "attack", "uncommon", "Deal 7 damage to ALL enemies. Apply 2 Weak to ALL.", { dmg: 7, weak: 2, aoe: true }, "smoke"),
+  card("mercy-cut", "Mercy Cut", 1, "attack", "uncommon", "Deal 9 damage. Heal 3 HP.", { dmg: 9, heal: 3 }, "blade"),
+  card("banked-inferno", "Banked Inferno", 2, "attack", "rare", "Deal 16 damage. Apply 4 Burn.", { dmg: 16, burn: 4 }, "flame"),
+  card("empty-handed", "Empty-Handed", 1, "skill", "rare", "Clear the next enemy's whole hand. Draw 2 cards. Exhaust.", { purgeNext: 99, draw: 2, exhaust: true }, "eye"),
+  card("kings-ransom", "King's Ransom", 2, "skill", "rare", "Gain 60 gold. Arm the next enemy with 2 extra cards.", { gold: 60, armNext: 2, exhaust: true }, "spark"),
+  card("final-bell", "Final Bell", 3, "attack", "rare", "Deal 10 damage to ALL enemies twice.", { dmg: 10, hits: 2, aoe: true }, "hammer"),
 ];
 
 export const CARD_BY_ID = Object.fromEntries(CARDS.map((c) => [c.id, c]));

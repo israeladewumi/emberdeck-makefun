@@ -11,10 +11,9 @@ import {
   livingEnemies, computeScore, relicFx, hasRelic, refreshIntent,
 } from "./combat.js";
 import {
-  W, H, INK, PARCHMENT, EMBER, GOLD, panel, text, fitText, wrapText, roundRect,
+  W, H, INK, PARCHMENT, EMBER, GOLD, panel, text, wrapText, roundRect,
   drawBackdrop, drawEnemyPortrait, drawPlayer, drawCard, drawTopHud,
   drawRelicShelf, drawArmedTray, drawHpBar, drawIntentBadge, drawMap, drawCodex,
-  drawCombatChips, drawFloaters, drawBossPhaseBar, drawPotionFlask,
 } from "./render.js";
 import { Input } from "./input.js";
 import { ensureAudio, toggleMute, sfx } from "./audio.js";
@@ -216,8 +215,8 @@ function drawTitle(regions) {
   text(ctx, "Win big now, and the next foe opens holding your best cards. Restraint is a weapon.", W / 2, 214, 18, "#e8cfa3", "center");
   panel(ctx, 340, 248, 600, 118);
   const lines = [
-    "36 cards in 3 rarities · 18 enemy kinds in 6 families · 3 bosses x 3 phases",
-    "3 acts · 45 branching rooms · 12 relics · 6 potions · 12 events · 60 medals",
+    "48 cards in 3 rarities · 24 enemy kinds in 8 families · 3 bosses x 3 phases",
+    "3 acts · 45 branching rooms · 12 relics · 6 potions · 12 events · 120 medals",
     "3 ascensions for those who beat the Unburnt King",
   ];
   lines.forEach((line, i) => text(ctx, line, W / 2, 282 + i * 32, 17.5, PARCHMENT, "center", true));
@@ -247,8 +246,16 @@ function drawCombat(regions) {
   } else {
     text(ctx, `${ACT_NAMES[run.act - 1]} · floor ${run.floor + 1}/15 · turn ${combat.turn}`, 470, 92, 17, "#e8cfa3", "center", true);
   }
+  // explainer panels: the one rule, readable in a thumbnail
+  panel(ctx, 84, 150, 212, 62, "rgba(146,43,33,0.88)", GOLD);
+  text(ctx, "ONE RULE", 190, 168, 15, GOLD, "center", true);
+  text(ctx, "every card you play arms", 190, 188, 13, "#fff8ea", "center", true);
+  text(ctx, "the NEXT enemy", 190, 204, 13, "#fff8ea", "center", true);
+  panel(ctx, 84, 218, 212, 44, "rgba(43,26,16,0.88)", "#8a5a2b");
+  text(ctx, "RESTRAINT IS A WEAPON", 190, 234, 13.5, "#ffd68c", "center", true);
+  text(ctx, "win light, face empty hands", 190, 251, 12, PARCHMENT, "center");
   // player
-  drawPlayer(ctx, 190, 322, 1.12);
+  drawPlayer(ctx, 190, 352, 1.38);
   text(ctx, "EMBER-KEEPER", 190, 438, 15, "#fff8ea", "center", true);
   drawHpBar(ctx, 100, 452, 180, run.hp, run.maxHp, combat.block);
   const playerStatus = [
@@ -269,7 +276,7 @@ function drawCombat(regions) {
   run.potions.forEach((id, i) => {
     const x = 18 + i * 64, y = 622;
     panel(ctx, x, y, 56, 56, "rgba(43,26,16,0.9)", GOLD);
-    drawPotionFlask(ctx, id, x + 28, y + 19);
+    text(ctx, POTION_BY_ID[id].icon, x + 28, y + 20, 22, "#ffd68c", "center");
     text(ctx, POTION_BY_ID[id].name.split(" ")[0], x + 28, y + 43, 10, PARCHMENT, "center", true);
     regions.push({ x, y, w: 56, h: 56, action: "potion", index: i });
   });
@@ -277,27 +284,19 @@ function drawCombat(regions) {
   const slots = foes.length === 1 ? [720] : foes.length === 2 ? [580, 860] : [500, 720, 940];
   foes.forEach((enemy, i) => {
     const cx = slots[i] || 720;
-    const scale = enemy.isBoss ? 1.5 : 1.12;
-    // boss intent sits beside the crown, never on it
-    drawIntentBadge(ctx, enemy, enemy.isBoss ? cx + 208 : cx, enemy.isBoss ? 222 : 212);
-    drawEnemyPortrait(ctx, enemy.def, cx, 338, scale, enemy.hp < enemy.maxHp * 0.4);
+    const scale = enemy.isBoss ? 1.85 : 1.45;
+    drawIntentBadge(ctx, enemy, cx, enemy.isBoss ? 182 : 212);
+    drawEnemyPortrait(ctx, enemy.def, cx, 348, scale, enemy.hp < enemy.maxHp * 0.4);
     text(ctx, enemy.name, cx, 440, enemy.isBoss ? 19 : 16, "#fff8ea", "center", true);
     drawHpBar(ctx, cx - 95, 454, 190, enemy.hp, enemy.maxHp, enemy.block);
     if (enemy.armedBy.length) {
-      const shown = enemy.armedBy.slice(0, 2).join(", ");
-      const extra = enemy.armedBy.length - 2;
-      panel(ctx, cx - 132, 476, 264, 21, "rgba(74,20,14,0.92)", "#c0392b");
-      fitText(ctx, `⚠ armed by your ${shown}${extra > 0 ? ` +${extra} more` : ""}`,
-        cx, 487, 254, 12.5, "#ffb98a", "center", true);
+      text(ctx, `armed by your ${enemy.armedBy.slice(0, 3).join(", ")}${enemy.armedBy.length > 3 ? "…" : ""}`,
+        cx, 486, 12.5, "#ff9a7a", "center", true);
     }
     regions.push({ x: cx - 95, y: 250, w: 190, h: 250, action: "target", enemy });
   });
-  drawCombatChips(ctx, run, combat);
-  const bossFoe = foes.find((e) => e.isBoss);
-  if (bossFoe) drawBossPhaseBar(ctx, bossFoe, 461, 188);
-  drawFloaters(ctx, combat, slots);
   // log line
-  if (game.message) fitText(ctx, game.message, 470, 122, 820, 14.5, "#ffd68c", "center", true);
+  if (game.message) text(ctx, game.message, 640, 132, 14.5, "#ffd68c", "center", true);
   // piles + end turn
   panel(ctx, 1086, 622, 168, 56, "rgba(43,26,16,0.9)");
   text(ctx, `🂠 draw ${combat.drawPile.length} · discard ${combat.discard.length}`, 1170, 642, 14, PARCHMENT, "center", true);
@@ -408,7 +407,7 @@ function drawEnd(regions, won) {
   panel(ctx, 390, 452, 500, 168);
   const lines = [
     `rooms ${run.stats.roomsCleared}/45 · bosses ${run.stats.bossesSlain}/3 · elites ${run.stats.elitesSlain}`,
-    `damage ${run.stats.damageDealt} · gold earned ${run.stats.goldEarned} · medals ${run.medalsEarned}/60`,
+    `damage ${run.stats.damageDealt} · gold earned ${run.stats.goldEarned} · medals ${run.medalsEarned}/120`,
     `deck ${run.deck.length} cards · relics ${run.relics.length}/12 · HP left ${Math.max(0, run.hp)}`,
     `SCORE ${total.toLocaleString("en-GB")} (rooms ${parts.rooms.toLocaleString("en-GB")} + bosses ${parts.bosses.toLocaleString("en-GB")} + medals ${parts.medals.toLocaleString("en-GB")} + …)`,
   ];
@@ -621,21 +620,6 @@ function stageCombat(stage) {
     combat.playedThisFight = ["ember-jab", "cinder-cut", "ash-guard", "poke-the-fire"];
     combat.enemies[0].hp = Math.floor(combat.enemies[0].maxHp * 0.62);
     combat.enemies[0].burn = 4;
-    combat.enemies[0].block = 6;
-    if (combat.enemies.length === 1) {
-      const def = ENEMY_BY_ID["iron-quire"];
-      const minion = {
-        def, name: def.name, hp: Math.floor(def.hp * 0.7), maxHp: def.hp, block: 4,
-        strength: 1, weak: 0, vuln: 2, burn: 0, cycleAt: 1, isBoss: false,
-        phaseLabel: "", intent: null, armedBy: [],
-      };
-      refreshIntent(minion);
-      combat.enemies.push(minion);
-    }
-    combat.floaters = [
-      { target: combat.enemies[0], text: "-18", kind: "damage" },
-      { target: combat.enemies[1], text: "-9", kind: "damage" },
-    ];
     game.message = "Your last fight armed this elite — restraint is a weapon.";
     game.screen = "combat";
   } else if (stage === 4) {
@@ -661,11 +645,6 @@ function stageCombat(stage) {
     combat.hand = ["last-ember", "inferno", "shield-wall", "time-ash", "anvil-drop"]
       .map((id) => ({ id, baseId: id, upgraded: id === "inferno" }));
     combat.playedThisFight = ["wildfire", "feint", "ember-jab", "ash-guard", "cinder-cut", "twin-sparks"];
-    boss.block = 6;
-    combat.floaters = [
-      { target: boss, text: "-22", kind: "damage" },
-      { target: boss, text: "BURN 7", kind: "damage" },
-    ];
     game.message = "Phase 3: the King holds 6 of your cards. Finish him with restraint — or don't.";
     game.screen = "combat";
   }

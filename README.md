@@ -12,10 +12,10 @@ with a huge combo and the next foe opens holding your best cards as
 Strength and Block. Win with restraint and it opens empty-handed.
 Restraint is a weapon.
 
-- **36 cards** in 3 rarities, each showing exactly how it arms the next foe
-- **18 enemy kinds** in 6 families, plus **3 act bosses** with 3 phases each
+- **48 cards** in 3 rarities, each showing exactly how it arms the next foe
+- **24 enemy kinds** in 8 families, plus **3 act bosses** with 3 phases each
 - **3 acts, 45 branching rooms** — fights, elites, events, rests, shops, treasure
-- **12 relics, 6 potions, 12 events, 60 medals, 3 ascensions**
+- **12 relics, 6 potions, 12 events, 120 medals, 3 ascensions**
 - Enemy intents always readable before the hit; the armed-next-enemy tray
   fills on screen as you play; score arithmetic printed on the HUD
 
@@ -26,7 +26,7 @@ in a desktop browser. No network requests, no build step, no libraries.
 
 - Click a lit room to travel; click cards (or keys `1`-`9`) to play them
 - Click an enemy to target it; `E` / Enter ends the turn
-- `C` opens the codex (all 36 cards, 18 foes, 3 bosses, 12 relics)
+- `C` opens the codex (all 48 cards, 24 foes, 3 bosses, 12 relics)
 - `M` mutes the synth sound
 
 ## Hand in

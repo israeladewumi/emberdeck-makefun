@@ -1,4 +1,4 @@
-// EMBERDECK bestiary: 18 enemy kinds in 6 families of 3, plus 3 act
+// EMBERDECK bestiary: 24 enemy kinds in 6 families of 3, plus 3 act
 // bosses with phase changes. Portraits are drawn from these shape/colour/
 // prop fields in render.js, so every kind has its own face on screen.
 //
@@ -51,6 +51,20 @@ export const ENEMIES = [
     [{ kind: "attack", amount: 9, hits: 2 }, { kind: "debuff", amount: 2, label: "Weak" }, { kind: "attack", amount: 17 }]),
   foe("slag-golem", "Slag Golem", "Deep Embers", 78, "blocky", "#4e342e", "#ffab40", "cracks",
     [{ kind: "attack", amount: 15 }, { kind: "attack", amount: 11, hits: 2 }, { kind: "buff", amount: 4, label: "Strength" }, { kind: "attack", amount: 19 }]),
+  // Ashen court: courtiers who duel with your own discarded cards.
+  foe("ash-duelist", "Ash Duelist", "Ashen Court", 44, "tall", "#3d405b", "#e07a5f", "blade",
+    [{ kind: "attack", amount: 10 }, { kind: "attack", amount: 6, hits: 2 }, { kind: "block", amount: 12 }]),
+  foe("cinder-jester", "Cinder Jester", "Ashen Court", 36, "round", "#7f5539", "#ffd166", "horns",
+    [{ kind: "debuff", amount: 1, label: "Weak" }, { kind: "attack", amount: 5, hits: 3 }, { kind: "buff", amount: 2, label: "Strength" }]),
+  foe("velvet-ember", "Velvet Ember", "Ashen Court", 50, "ghost", "#5e503f", "#ffb4a2", "lantern",
+    [{ kind: "attack", amount: 12 }, { kind: "block", amount: 14 }, { kind: "attack", amount: 15 }]),
+  // Furnace wilds: beasts that live inside the forge fire itself.
+  foe("ember-elk", "Ember Elk", "Furnace Wilds", 56, "tall", "#6d3b1f", "#ff9e57", "antlers",
+    [{ kind: "buff", amount: 3, label: "Strength" }, { kind: "attack", amount: 14 }, { kind: "attack", amount: 9, hits: 2 }]),
+  foe("ash-badger", "Ash Badger", "Furnace Wilds", 40, "round", "#54473a", "#f4e1c1", "claws",
+    [{ kind: "attack", amount: 7, hits: 2 }, { kind: "attack", amount: 11 }, { kind: "block", amount: 10 }]),
+  foe("kiln-serpent", "Kiln Serpent", "Furnace Wilds", 62, "spiky", "#7a2e1d", "#ffc46b", "cracks",
+    [{ kind: "attack", amount: 13 }, { kind: "debuff", amount: 2, label: "Vulnerable" }, { kind: "attack", amount: 17 }]),
 ];
 
 export const ENEMY_BY_ID = Object.fromEntries(ENEMIES.map((e) => [e.id, e]));
@@ -61,7 +75,7 @@ export const ENEMY_FAMILIES = [...new Set(ENEMIES.map((e) => e.family))];
 export const ACT_POOLS = [
   ["soot-pup", "ash-mite", "cinder-imp", "kiln-pot", "paper-ghost", "bellows-boar"],
   ["brick-brute", "glaze-witch", "smoke-stag", "lantern-wraith", "iron-quire", "origami-crane", "forge-tortoise"],
-  ["bell-knight", "choir-of-nails", "magma-mole", "obsidian-fox", "slag-golem", "forge-tortoise", "iron-quire"],
+  ["bell-knight", "choir-of-nails", "magma-mole", "obsidian-fox", "slag-golem", "forge-tortoise", "iron-quire", "ash-duelist", "cinder-jester", "velvet-ember", "ember-elk", "ash-badger", "kiln-serpent"],
 ];
 
 // 3 act bosses, each with 3 phases keyed to HP fraction.
