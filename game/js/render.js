@@ -189,6 +189,25 @@ export function drawEnemyPortrait(ctx, def, cx, cy, scale = 1, hurt = false) {
   } else { // tall, horned, fox
     ctx.beginPath(); ctx.ellipse(0, 20, 46, 68, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   }
+  // arms, feet and a belly patch: a character, not a blob
+  ctx.fillStyle = body;
+  ctx.strokeStyle = "rgba(20,10,5,0.55)";
+  ctx.lineWidth = 3;
+  for (const s of [-1, 1]) {
+    ctx.save();
+    ctx.translate(s * 54, 34);
+    ctx.rotate(s * 0.55);
+    ctx.beginPath(); ctx.ellipse(0, 16, 13, 30, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = accent;
+    ctx.beginPath(); ctx.arc(s * 68, 62, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = body;
+    if (shape !== "ghost" && shape !== "bird") {
+      ctx.beginPath(); ctx.ellipse(s * 30, 82, 20, 9, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+  }
+  ctx.fillStyle = "rgba(243,226,194,0.28)";
+  ctx.beginPath(); ctx.ellipse(0, 56, 30, 24, 0, 0, Math.PI * 2); ctx.fill();
   // props
   ctx.fillStyle = accent;
   ctx.strokeStyle = accent;
@@ -203,6 +222,61 @@ export function drawEnemyPortrait(ctx, def, cx, cy, scale = 1, hurt = false) {
     ctx.beginPath();
     ctx.moveTo(-34, -52); ctx.lineTo(-34, -84); ctx.lineTo(-16, -64); ctx.lineTo(0, -92);
     ctx.lineTo(16, -64); ctx.lineTo(34, -84); ctx.lineTo(34, -52); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "#8a5a2b"; ctx.lineWidth = 2.5; ctx.stroke();
+    for (const [jx, jc] of [[-20, "#c0392b"], [0, "#2e86c1"], [20, "#58b368"]]) {
+      ctx.fillStyle = jc;
+      ctx.beginPath(); ctx.arc(jx, -58, 5.5, 0, Math.PI * 2); ctx.fill();
+    }
+    // ermine collar, robe trim and a sceptre: royalty, not an egg
+    ctx.fillStyle = "#f3e2c2";
+    ctx.beginPath(); ctx.ellipse(0, 34, 34, 10, 0, 0, Math.PI); ctx.fill();
+    ctx.fillStyle = INK;
+    for (const dx of [-22, -8, 8, 22]) { ctx.beginPath(); ctx.arc(dx, 40, 2.6, 0, Math.PI * 2); ctx.fill(); }
+    ctx.strokeStyle = GOLD; ctx.lineWidth = 5; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(0, 46); ctx.lineTo(0, 74); ctx.stroke();
+    ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(74, 66); ctx.lineTo(86, -34); ctx.stroke();
+    ctx.fillStyle = GOLD;
+    ctx.beginPath(); ctx.arc(87, -46, 13, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = EMBER;
+    ctx.beginPath(); ctx.arc(87, -46, 6.5, 0, Math.PI * 2); ctx.fill();
+  } else if (prop === "helm" || prop === "nails" || prop === "brow" || prop === "lid") {
+    // singing armour / kilnfolk: visor slits, rivets, plume or lid knob
+    ctx.strokeStyle = "rgba(20,10,5,0.65)"; ctx.lineWidth = 4; ctx.lineCap = "round";
+    for (const dx of [-24, -8, 8, 24]) {
+      ctx.beginPath(); ctx.moveTo(dx, 34); ctx.lineTo(dx, 52); ctx.stroke();
+    }
+    ctx.fillStyle = accent;
+    for (const dx of [-42, -21, 0, 21, 42]) {
+      ctx.beginPath(); ctx.arc(dx, -34, 4, 0, Math.PI * 2); ctx.fill();
+    }
+    if (prop === "helm") {
+      ctx.strokeStyle = "#c0392b"; ctx.lineWidth = 9;
+      ctx.beginPath(); ctx.moveTo(0, -66); ctx.quadraticCurveTo(34, -92, 58, -70); ctx.stroke();
+      ctx.fillStyle = "#f3e2c2";
+      roundRect(ctx, -30, 56, 60, 22, 4); ctx.fill();
+      ctx.strokeStyle = "rgba(43,26,16,0.6)"; ctx.lineWidth = 2;
+      for (const dy of [63, 71]) { ctx.beginPath(); ctx.moveTo(-24, dy); ctx.lineTo(24, dy); ctx.stroke(); }
+    } else if (prop === "lid") {
+      ctx.fillStyle = accent;
+      ctx.beginPath(); ctx.ellipse(0, -52, 40, 13, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(0, -66, 11, 0, Math.PI * 2); ctx.fill();
+    } else if (prop === "brow") {
+      ctx.strokeStyle = accent; ctx.lineWidth = 10;
+      ctx.beginPath(); ctx.moveTo(-40, -30); ctx.lineTo(40, -30); ctx.stroke();
+    }
+  } else if (prop === "shell" || prop === "fold" || prop === "wings") {
+    ctx.strokeStyle = accent; ctx.lineWidth = 3.5; ctx.lineCap = "round";
+    if (prop === "fold") {
+      for (const dx of [-28, 0, 28]) {
+        ctx.beginPath(); ctx.moveTo(dx, -44); ctx.lineTo(dx * 1.3, 66); ctx.stroke();
+      }
+    } else if (prop === "wings") {
+      ctx.fillStyle = accent;
+      ctx.beginPath(); ctx.moveTo(0, 18); ctx.lineTo(14, 34); ctx.lineTo(0, 48); ctx.lineTo(-14, 34); ctx.closePath(); ctx.fill();
+    } else {
+      ctx.beginPath(); ctx.moveTo(-44, 58); ctx.quadraticCurveTo(0, 78, 44, 58); ctx.stroke();
+    }
   } else if (prop === "hat") {
     ctx.beginPath(); ctx.moveTo(0, -108); ctx.lineTo(40, -48); ctx.lineTo(-40, -48); ctx.closePath(); ctx.fill();
     ctx.beginPath(); ctx.ellipse(0, -46, 52, 10, 0, 0, Math.PI * 2); ctx.fill();
@@ -220,8 +294,26 @@ export function drawEnemyPortrait(ctx, def, cx, cy, scale = 1, hurt = false) {
     ctx.fillStyle = accent; roundRect(ctx, 40, 16, 30, 36, 8); ctx.fill();
   } else if (prop === "snout" || prop === "claws" || prop === "cracks") {
     ctx.beginPath(); ctx.ellipse(0, 22, 26, 17, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = accent; ctx.lineWidth = 3;
-    for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(s * 44, 66); ctx.lineTo(s * 66, 84); ctx.stroke(); }
+    ctx.fillStyle = INK;
+    for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(s * 10, 18, 4.5, 6, 0, 0, Math.PI * 2); ctx.fill(); }
+    ctx.fillStyle = "#fff8ea";
+    for (const dx of [-13, 13]) {
+      ctx.beginPath(); ctx.moveTo(dx - 5, 34); ctx.lineTo(dx, 47); ctx.lineTo(dx + 5, 34); ctx.closePath(); ctx.fill();
+    }
+    // three-prong digging claws and glowing magma cracks
+    ctx.strokeStyle = "#f3e2c2"; ctx.lineWidth = 5; ctx.lineCap = "round";
+    for (const s of [-1, 1]) {
+      for (const dy of [-8, 2, 12]) {
+        ctx.beginPath(); ctx.moveTo(s * 62, 58 + dy); ctx.quadraticCurveTo(s * 84, 62 + dy, s * 90, 78 + dy); ctx.stroke();
+      }
+    }
+    if (prop !== "snout") {
+      // magma cracks low on the flanks, clear of the face
+      ctx.strokeStyle = accent; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(-52, 18); ctx.lineTo(-40, 34); ctx.lineTo(-50, 50); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(52, 14); ctx.lineTo(41, 32); ctx.lineTo(51, 48); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-16, 70); ctx.lineTo(-4, 58); ctx.lineTo(10, 71); ctx.stroke();
+    }
   } else if (prop === "antennae") {
     ctx.lineWidth = 4; ctx.lineCap = "round";
     for (const s of [-1, 1]) {
@@ -408,6 +500,28 @@ export function drawCard(ctx, instance, x, y, w = 148, h = 208, opts = {}) {
   return { x, y: opts.lift ? y + 18 : y, w, h };
 }
 
+// A coloured potion flask per potion kind (fire red, stone grey, swift teal…).
+const POTION_COLOURS = {
+  "fire-flask": "#e25822", "stone-skin": "#95a5a6", "swift-ash": "#1abc9c",
+  "healing-ember": "#e74c3c", "weakening-smoke": "#9b59b6", "giants-brew": "#f39c12",
+};
+export function drawPotionFlask(ctx, id, cx, cy) {
+  const colour = POTION_COLOURS[id] || EMBER;
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.fillStyle = "#8a5a2b";
+  roundRect(ctx, -6, -20, 12, 8, 3); ctx.fill();
+  ctx.strokeStyle = "#f3e2c2"; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(-6, -13); ctx.lineTo(6, -13); ctx.stroke();
+  ctx.fillStyle = colour;
+  ctx.beginPath(); ctx.arc(0, 6, 15, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "rgba(20,10,5,0.55)"; ctx.stroke();
+  ctx.fillStyle = "rgba(255,255,255,0.75)";
+  ctx.beginPath(); ctx.arc(-6, 0, 4, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(5, 11, 2.6, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
 // Top HUD: run identity, HP, gold, deck, medals, score math.
 export function drawTopHud(ctx, run) {
   panel(ctx, 0, 0, W, 58, "rgba(30,17,10,0.92)", "#6b3d1e");
@@ -508,8 +622,8 @@ export function drawMap(ctx, run, floors, reachableIds, hoverId) {
   floors.forEach((floorRooms, floor) => {
     const y = bottom - (floor / (floors.length - 1)) * (bottom - top);
     floorRooms.forEach((room, i) => {
-      const spread = Math.min(620, floorRooms.length * 200);
-      const x = W / 2 + (floorRooms.length === 1 ? 0 : (i / (floorRooms.length - 1) - 0.5) * spread) + room.jitter * 60;
+      const spread = Math.min(540, floorRooms.length * 200);
+      const x = W / 2 + (floorRooms.length === 1 ? 0 : (i / (floorRooms.length - 1) - 0.5) * spread) + room.jitter * 36;
       pos.set(room.id, { x, y, room });
     });
   });
@@ -529,13 +643,13 @@ export function drawMap(ctx, run, floors, reachableIds, hoverId) {
   for (const { x, y, room } of pos.values()) {
     const kind = ROOM_KINDS[room.kind];
     const reachable = reachableIds.includes(room.id);
-    const r = room.kind === "boss" ? 30 : 21;
+    const r = room.kind === "boss" ? 27 : 17;
     ctx.fillStyle = room.done ? "#58b368" : reachable ? "#e8a04c" : "rgba(60,40,26,0.92)";
     ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = hoverId === room.id ? "#fff" : reachable ? GOLD : "#8a5a2b";
     ctx.lineWidth = reachable ? 4 : 2;
     ctx.stroke();
-    text(ctx, room.done ? "✓" : kind.icon, x, y + 1, room.kind === "boss" ? 26 : 18, "#fff8ea", "center", true);
+    text(ctx, room.done ? "✓" : kind.icon, x, y + 1, room.kind === "boss" ? 24 : 15, "#fff8ea", "center", true);
     if (room.kind === "boss") text(ctx, "♛ BOSS", x + 62, y, 14, "#ff9a7a", "left", true);
     if (reachable) regions.push({ x: x - r, y: y - r, w: r * 2, h: r * 2, action: "room", room });
   }
@@ -565,7 +679,7 @@ export function drawMap(ctx, run, floors, reachableIds, hoverId) {
 export function drawCodex(ctx, run) {
   drawBackdrop(ctx, run.act, 0);
   drawTopHud(ctx, run);
-  text(ctx, "THE EMBER CODEX — 36 cards · 18 enemy kinds · 3 bosses · 12 relics · 60 medals", W / 2, 86, 24, "#fff8ea", "center", true);
+  fitText(ctx, "THE EMBER CODEX — 36 cards · 18 enemy kinds · 3 bosses x 3 phases · 12 relics · 6 potions · 12 events · 60 medals", W / 2, 86, 1240, 24, "#fff8ea", "center", true);
   text(ctx, "ONE RULE: every card you play is dealt into the NEXT enemy's hand — restraint is a weapon", W / 2, 112, 16, "#ffb98a", "center", true);
   // card grid (mini faces)
   CARDS.forEach((def, i) => {
@@ -580,13 +694,16 @@ export function drawCodex(ctx, run) {
     ctx.fillStyle = EMBER; ctx.beginPath(); ctx.arc(x + 11, y + 31, 9, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = "#fff8ea"; ctx.lineWidth = 1.5; ctx.stroke();
     text(ctx, String(def.cost), x + 11, y + 32, 11, "#fff", "center", true);
-    drawCardArt(ctx, def.art, x + 28, y + 44, 16);
-    wrapText(ctx, def.text, x + 28, y + 68, 50, 8.2, INK, 9.5);
+    drawCardArt(ctx, def.art, x + 28, y + 41, 13);
+    const miniSize = def.text.length > 44 ? 7.6 : 8.2;
+    wrapText(ctx, def.text, x + 28, y + 60, 50, miniSize, INK, miniSize + 1.2);
   });
   // enemy roster: all 18 kinds, then all 3 bosses in the same row so
   // none is hidden behind the medals panel.
-  text(ctx, "18 ENEMY KINDS IN 6 FAMILIES", 26, 462, 16, GOLD, "left", true);
-  text(ctx, "3 BOSSES x 3 PHASES", 1010, 462, 16, "#ff9a7a", "center", true);
+  panel(ctx, 16, 448, 330, 28, "rgba(30,17,10,0.9)", "#8a5a2b");
+  text(ctx, "18 ENEMY KINDS IN 6 FAMILIES", 28, 463, 16, GOLD, "left", true);
+  panel(ctx, 884, 448, 252, 28, "rgba(30,17,10,0.9)", "#c0392b");
+  text(ctx, "3 BOSSES x 3 PHASES", 1010, 463, 16, "#ff9a7a", "center", true);
   ENEMIES.forEach((def, i) => {
     const x = 40 + i * 47;
     drawEnemyPortrait(ctx, def, x, 508, 0.36);
@@ -649,7 +766,8 @@ export function drawFloaters(ctx, combat, slots) {
   foes.forEach((enemy, i) => {
     const list = byTarget.get(enemy) || [];
     list.forEach((f, j) => {
-      const cx = (slots[i] || 720) + 98;
+      // a lone boss takes floaters on its left, clear of face, crown and intent
+      const cx = foes.length === 1 ? (slots[i] || 720) - 168 : (slots[i] || 720) + 118;
       const cy = 302 - j * 38;
       ctx.font = "bold 27px Georgia, serif";
       const w = ctx.measureText(f.text).width + 24;

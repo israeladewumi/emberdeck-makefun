@@ -14,7 +14,7 @@ import {
   W, H, INK, PARCHMENT, EMBER, GOLD, panel, text, fitText, wrapText, roundRect,
   drawBackdrop, drawEnemyPortrait, drawPlayer, drawCard, drawTopHud,
   drawRelicShelf, drawArmedTray, drawHpBar, drawIntentBadge, drawMap, drawCodex,
-  drawCombatChips, drawFloaters, drawBossPhaseBar,
+  drawCombatChips, drawFloaters, drawBossPhaseBar, drawPotionFlask,
 } from "./render.js";
 import { Input } from "./input.js";
 import { ensureAudio, toggleMute, sfx } from "./audio.js";
@@ -269,7 +269,7 @@ function drawCombat(regions) {
   run.potions.forEach((id, i) => {
     const x = 18 + i * 64, y = 622;
     panel(ctx, x, y, 56, 56, "rgba(43,26,16,0.9)", GOLD);
-    text(ctx, POTION_BY_ID[id].icon, x + 28, y + 20, 22, "#ffd68c", "center");
+    drawPotionFlask(ctx, id, x + 28, y + 19);
     text(ctx, POTION_BY_ID[id].name.split(" ")[0], x + 28, y + 43, 10, PARCHMENT, "center", true);
     regions.push({ x, y, w: 56, h: 56, action: "potion", index: i });
   });
@@ -278,13 +278,17 @@ function drawCombat(regions) {
   foes.forEach((enemy, i) => {
     const cx = slots[i] || 720;
     const scale = enemy.isBoss ? 1.5 : 1.12;
-    drawIntentBadge(ctx, enemy, cx, enemy.isBoss ? 182 : 212);
+    // boss intent sits beside the crown, never on it
+    drawIntentBadge(ctx, enemy, enemy.isBoss ? cx + 208 : cx, enemy.isBoss ? 222 : 212);
     drawEnemyPortrait(ctx, enemy.def, cx, 338, scale, enemy.hp < enemy.maxHp * 0.4);
     text(ctx, enemy.name, cx, 440, enemy.isBoss ? 19 : 16, "#fff8ea", "center", true);
     drawHpBar(ctx, cx - 95, 454, 190, enemy.hp, enemy.maxHp, enemy.block);
     if (enemy.armedBy.length) {
-      text(ctx, `armed by your ${enemy.armedBy.slice(0, 3).join(", ")}${enemy.armedBy.length > 3 ? "…" : ""}`,
-        cx, 486, 12.5, "#ff9a7a", "center", true);
+      const shown = enemy.armedBy.slice(0, 2).join(", ");
+      const extra = enemy.armedBy.length - 2;
+      panel(ctx, cx - 132, 476, 264, 21, "rgba(74,20,14,0.92)", "#c0392b");
+      fitText(ctx, `⚠ armed by your ${shown}${extra > 0 ? ` +${extra} more` : ""}`,
+        cx, 487, 254, 12.5, "#ffb98a", "center", true);
     }
     regions.push({ x: cx - 95, y: 250, w: 190, h: 250, action: "target", enemy });
   });

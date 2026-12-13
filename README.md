@@ -1,4 +1,4 @@
-# EMBERDECK: the cards you play arm the next enemy
+# EMBERDECK: every card you play arms the next enemy - 36 cards, 18 foes, 3 bosses x 3 phases, 3 acts, 45 rooms, 12 relics, 6 potions, 12 events, 60 medals, 3 ascensions
 
 [![make.fun · best-roguelike-deckbuilder-game-20261212-1600](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600?utm_source=github&utm_medium=readme&utm_campaign=best-roguelike-deckbuilder-game-20261212-1600)
 [![rank](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600/israeladewumi/emberdeck-makefun/rank.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-roguelike-deckbuilder-game-20261212-1600)
